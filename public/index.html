@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0b">
+    <meta name="color-scheme" content="dark">
+    <meta name="referrer" content="no-referrer">
+    <title>ENIGMA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <section id="loading-screen" class="screen active">
+        <div class="loading-container">
+            <div class="logo-mark logo-pulse">
+                <svg viewBox="0 0 48 48" fill="none">
+                    <rect x="4" y="4" width="40" height="40" rx="12" stroke="#3b82f6" stroke-width="1.5"/>
+                    <path d="M16 24L22 30L32 18" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="loading-dots"><span></span><span></span><span></span></div>
+        </div>
+    </section>
+
+    <section id="access-screen" class="screen">
+        <div class="access-container">
+            <div class="logo-wrapper">
+                <div class="logo-mark">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <rect x="4" y="4" width="40" height="40" rx="12" stroke="#3b82f6" stroke-width="1.5"/>
+                        <path d="M16 24L22 30L32 18" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h1 class="app-title">ENIGMA</h1>
+                <p class="app-subtitle">محادثة خاصة</p>
+            </div>
+
+            <form id="access-form" class="access-form" novalidate>
+                <div class="input-group">
+                    <label for="access-code">رمز الوصول</label>
+                    <input
+                        type="text"
+                        id="access-code"
+                        placeholder="أدخل الرمز"
+                        maxlength="64"
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        required
+                    >
+                </div>
+                <button type="submit" id="access-btn" class="btn-primary">
+                    <span class="btn-text">دخول</span>
+                    <span class="btn-loader"></span>
+                </button>
+                <p id="access-error" class="error-text" role="alert"></p>
+            </form>
+        </div>
+    </section>
+
+    <section id="chat-screen" class="screen">
+        <header class="chat-header">
+            <div class="header-info">
+                <div class="header-avatar">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" stroke="#3b82f6" stroke-width="1"/>
+                        <circle cx="16" cy="16" r="4" fill="#3b82f6" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="header-text">
+                    <h2 id="chat-title">...</h2>
+                    <span id="connection-status" class="status connected">
+                        <span class="status-dot"></span>
+                        <span id="status-text">جارٍ الاتصال</span>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <main id="messages-container" class="messages-container">
+            <div id="messages-list" class="messages-list"></div>
+
+            <div id="empty-state" class="empty-state" hidden>
+                <p class="empty-title">لا توجد رسائل بعد</p>
+            </div>
+
+            <div id="load-error" class="empty-state" hidden>
+                <p class="empty-title">تعذّر التحميل</p>
+                <button id="retry-btn" type="button" class="btn-secondary">إعادة المحاولة</button>
+            </div>
+        </main>
+
+        <footer class="input-area">
+            <form id="message-form" class="input-wrapper" novalidate>
+                <input
+                    type="text"
+                    id="message-input"
+                    placeholder="اكتب رسالة..."
+                    autocomplete="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    maxlength="2000"
+                    enterkeyhint="send"
+                >
+                <button type="submit" id="send-btn" class="send-btn" disabled aria-label="إرسال">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </footer>
+    </section>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
